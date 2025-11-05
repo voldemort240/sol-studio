@@ -1,0 +1,7 @@
+{
+    "apiPath": "https://api.solidityscan.com/",
+    "navLink": "https://solidityscan.com",
+    "wsUrl": "wss://api-ws.solidityscan.com/",
+    "CFAccessClientId": "",
+    "CFAccessClientSecret": ""
+}

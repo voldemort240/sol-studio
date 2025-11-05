@@ -1,0 +1,314 @@
+{
+  "name": "solidityscan",
+  "displayName": "SolidityScan",
+  "publisher": "SolidityScan",
+  "description": "An automated smart contract auditing & vulnerability scanning tool built to discover vulnerabilities & proactively address risks within your code.",
+  "version": "2.5.8",
+  "license": "MIT",
+  "copyright": "Copyright 2025 SolidityScan",
+  "author": {
+    "name": "SolidityScan"
+  },
+  "icon": "media/ss-icon.png",
+  "engines": {
+    "vscode": "^1.54.0"
+  },
+  "categories": [
+    "Testing",
+    "Other"
+  ],
+  "keywords": [
+    "Solidity",
+    "Smart Contract",
+    "Auditing",
+    "Security",
+    "Vulnerability scanning",
+    "Analysis"
+  ],
+  "extensionKind": [
+    "workspace"
+  ],
+  "activationEvents": [
+    "*"
+  ],
+  "main": "./out/extension.js",
+  "browser": "./out/extension-web.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "solidityscan.connect",
+        "title": "Sign in to SolidityScan"
+      },
+      {
+        "command": "solidityscan.setContextAndUpdateState",
+        "title": "Set User state"
+      },
+      {
+        "command": "solidityscan.runQuickScan",
+        "title": "Scan Current File",
+        "icon": {
+          "dark": "./media/scan.svg",
+          "light": "./media/scan.svg"
+        }
+      },
+      {
+        "command": "solidityscan.runWorkspaceScan",
+        "title": "Scan Entire Workspace",
+        "icon": {
+          "dark": "./media/run_scan.svg",
+          "light": "./media/run_scan.svg"
+        },
+        "when": "solidityscan:signinStatus === 'signedIn'"
+      },
+      {
+        "command": "solidityscan.deleteResults",
+        "title": "Clear all results",
+        "icon": {
+          "dark": "./media/delete.svg",
+          "light": "./media/delete_light.svg"
+        },
+        "when": "solidityscan:signinStatus === 'signedIn'"
+      },
+      {
+        "command": "solidityscan.signOut",
+        "title": "Log Out",
+        "icon": {
+          "dark": "./media/logout.svg",
+          "light": "./media/logout_light.svg"
+        }
+      },
+      {
+        "command": "solidityscan.vulnerability",
+        "title": "Show Vulnerability",
+        "when": "solidityscan:signinStatus === 'signedIn'"
+      },
+      {
+        "command": "solidityscan.issueFalsePositive",
+        "title": "Mark all False Positive",
+        "icon": {
+          "dark": "./media/false_positive.svg",
+          "light": "./media/false_positive_light.svg"
+        }
+      },
+      {
+        "command": "solidityscan.issueWontFix",
+        "title": "Mark all Won't Fix",
+        "icon": {
+          "dark": "./media/wont_fix.svg",
+          "light": "./media/wont_fix_light.svg"
+        }
+      },
+      {
+        "command": "solidityscan.revertIssueStatus",
+        "title": "Revert Status",
+        "icon": "$(settings-discard)"
+      },
+      {
+        "command": "solidityscan.bugFalsePositive",
+        "title": "Mark as False Positive",
+        "icon": {
+          "dark": "./media/false_positive.svg",
+          "light": "./media/false_positive_light.svg"
+        }
+      },
+      {
+        "command": "solidityscan.bugWontFix",
+        "title": "Mark as Won't Fix",
+        "icon": {
+          "dark": "./media/wont_fix.svg",
+          "light": "./media/wont_fix_light.svg"
+        }
+      },
+      {
+        "command": "solidityscan.revertStatus",
+        "title": "Revert Status",
+        "icon": "$(settings-discard)"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "solidityscan-explorer",
+          "title": "SolidityScan",
+          "icon": "./media/scan.svg"
+        }
+      ]
+    },
+    "views": {
+      "solidityscan-explorer": [
+        {
+          "id": "solidityscan-home",
+          "name": "Home",
+          "type": "webview",
+          "initialSize": 500
+        },
+        {
+          "id": "solidityscan-analysis",
+          "name": "Analysis",
+          "when": "solidityscan:signinStatus === 'signedIn'"
+        },
+        {
+          "id": "solidityscan-description",
+          "name": "Vulnerability description",
+          "type": "webview",
+          "when": "solidityscan:signinStatus === 'signedIn'"
+        },
+        {
+          "id": "solidityscan-remediation",
+          "name": "Vulnerability remediation",
+          "type": "webview",
+          "when": "solidityscan:signinStatus === 'signedIn'"
+        }
+      ]
+    },
+    "menus": {
+      "editor/title": [
+        {
+          "when": "solidityscan:signinStatus === 'signedIn' && resourceLangId == solidity",
+          "command": "solidityscan.runQuickScan",
+          "group": "navigation"
+        }
+      ],
+      "explorer/context": [
+        {
+          "when": "solidityscan:signinStatus === 'signedIn' && resourceLangId == solidity",
+          "command": "solidityscan.runQuickScan",
+          "group": "3_solidityScan"
+        },
+        {
+          "when": "solidityscan:signinStatus === 'signedIn' && resourceLangId == solidity",
+          "command": "solidityscan.runWorkspaceScan",
+          "group": "3_solidityScan"
+        }
+      ],
+      "editor/context": [
+        {
+          "when": "solidityscan:signinStatus === 'signedIn' && resourceLangId == solidity",
+          "command": "solidityscan.runQuickScan",
+          "group": "3_solidityScan"
+        },
+        {
+          "when": "solidityscan:signinStatus === 'signedIn' && resourceLangId == solidity",
+          "command": "solidityscan.runWorkspaceScan",
+          "group": "3_solidityScan"
+        }
+      ],
+      "editor/title/context": [
+        {
+          "when": "solidityscan:signinStatus === 'signedIn' && resourceLangId == solidity",
+          "command": "solidityscan.runQuickScan",
+          "group": "3_solidityScan"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "solidityscan.signOut",
+          "when": "solidityscan:signinStatus === 'signedIn' && view === solidityscan-home",
+          "group": "navigation@0"
+        },
+        {
+          "command": "solidityscan.deleteResults",
+          "when": "solidityscan:signinStatus === 'signedIn' && view == solidityscan-home",
+          "group": "navigation@1"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "solidityscan.issueFalsePositive",
+          "when": "view === solidityscan-analysis && viewItem === issueNode",
+          "group": "inline"
+        },
+        {
+          "command": "solidityscan.issueWontFix",
+          "when": "view === solidityscan-analysis && viewItem === issueNode",
+          "group": "inline"
+        },
+        {
+          "command": "solidityscan.revertIssueStatus",
+          "when": "view === solidityscan-analysis && viewItem === revertIssueNode",
+          "group": "inline"
+        },
+        {
+          "command": "solidityscan.bugFalsePositive",
+          "when": "view === solidityscan-analysis && viewItem === bugNode",
+          "group": "inline"
+        },
+        {
+          "command": "solidityscan.bugWontFix",
+          "when": "view === solidityscan-analysis && viewItem === bugNode",
+          "group": "inline"
+        },
+        {
+          "command": "solidityscan.revertStatus",
+          "when": "view === solidityscan-analysis && viewItem === revertNode",
+          "group": "inline"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "solidityscan.runQuickScan",
+        "key": "Ctrl+K Ctrl+S",
+        "mac": "Cmd+K Cmd+S",
+        "when": "editorTextFocus && resourceLangId == solidity"
+      },
+      {
+        "command": "solidityscan.runWorkspaceScan",
+        "key": "Ctrl+K Ctrl+Alt+S",
+        "mac": "Cmd+K Cmd+Option+S",
+        "when": "editorTextFocus && resourceLangId == solidity"
+      }
+    ],
+    "languages": [
+      {
+        "id": "solidity",
+        "extensions": [
+          ".sol"
+        ],
+        "aliases": [
+          "Solidity",
+          "solidity"
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "build": "webpack --config webpack.config.js",
+    "open-in-browser": "vscode-test-web --port=3001  --extensionDevelopmentPath=./",
+    "lint": "eslint .",
+    "pretest": "npm run lint",
+    "test": "node ./test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.3",
+    "@types/node": "18.x",
+    "@types/vscode": "^1.54.0",
+    "@vscode/test-electron": "^2.3.6",
+    "@vscode/test-web": "^0.0.63",
+    "eslint": "^8.52.0",
+    "glob": "^10.3.10",
+    "mocha": "^10.2.0",
+    "typescript": "^5.2.2",
+    "webpack-cli": "^5.1.4"
+  },
+  "dependencies": {
+    "archiver": "^6.0.1",
+    "assert": "^2.1.0",
+    "axios": "^1.6.2",
+    "browserify-zlib": "^0.2.0",
+    "fs": "^0.0.1-security",
+    "https-browserify": "^1.0.0",
+    "jszip": "^3.10.1",
+    "jszip-utils": "^0.1.0",
+    "path": "^0.12.7",
+    "querystring-es3": "^0.2.1",
+    "request": "^2.88.2",
+    "stream-browserify": "^3.0.0",
+    "stream-http": "^3.2.0",
+    "ts-loader": "^9.2.6",
+    "uuid": "^9.0.1",
+    "vsce": "^2.15.0",
+    "webpack": "^5.93.0",
+    "ws": "^8.16.0"
+  }
+}
